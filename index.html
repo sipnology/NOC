@@ -1354,6 +1354,7 @@ header.top .fila1{left:0;padding:0 12px;gap:8px}#nMov{display:block}#nMov img{he
 -->
 <script src="https://cdn.jsdelivr.net/npm/@azure/msal-browser@3.7.1/lib/msal-browser.min.js" integrity="sha384-nzPuIKr/OmZjEFquXL4RVZ7gMhCHh1j3xln9eSX/4zC0HUB67OoTU0lTqNZuwqbx" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="/portal/sso.js"></script>
+<meta name="sip-version" content="2026-12-30 · r141"><script src="/portal/versiones.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha512-CQBWl4fJHWbryGE+Pc7UAxWMUMNMWzWxF4SQo9CgkJIN1kx6djDQZjh3Y8SZ1d+6I+1zze6Z7kHXO7q3UyZAWw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js" integrity="sha512-dlPw+ytv/6JyepmelABrgeYgHI0O+frEwgfnPdXDTOIZz+eDgfW07QXG02/O8COfivBdGNINy+Vex+lYmJ5rxw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -1391,7 +1392,7 @@ const cfg = {
 ,"alertas":{"auto":false,"slaVencido":true,"slaPorVencer":true,"compromiso":true,"bloquearCorreo":false}};
 /* Versión visible en la interfaz. Sirve para saber de un vistazo si lo que está
    publicado en GitHub Pages es lo mismo que tienes en tu máquina. */
-const APP_VER = '2026-12-29 · r140 · 13cd185';
+const APP_VER = '2026-12-30 · r141 · b8e0b62';
 const AUTH_TTL   = 3*60*60*1000;      // 3 h de inactividad dentro de la misma sesión
 /* Autenticación estricta: la sesión vive en sessionStorage, así que al cerrar la pestaña
    desaparece y hay que volver a entrar. Además se pide reautenticación explícita.
@@ -14979,6 +14980,10 @@ AYUDA.push({c:'Tickets',n:'cliente',ir:'vSeguimiento',q:'¿Cómo encuentro un ti
 const nTar=pmoTarjeta;pmoTarjeta=t=>nTar(t).replace('color:#fcd34d','color:var(--c1)');
 /* Por día y por mes, en orden de calendario (antes salían de mayor a menor) y con lo más reciente */
 const nAgr=agrupar;agrupar=function(data,fn){const m={};data.forEach(t=>{const k=fn(t);(Array.isArray(k)?k:[k]).forEach(x=>{x=String(x||'(n/d)');m[x]=(m[x]||0)+1;});});const K=Object.keys(m).filter(k=>/^\d{4}-\d\d(-\d\d)?$/.test(k));return K.length&&K.length>=Object.keys(m).length-1?K.sort().slice(-31).map(k=>({k:k,n:m[k]})):nAgr(data,fn);};
+
+/* control de versiones: al tocar el nombre o desde el menú de perfil. Solo su dueño, y con su perfil real */
+{let abreV=null;const ap0=aplicarPermisosUI;aplicarPermisosUI=function(){ap0.apply(this,arguments);if(S.me&&S.me.mail)(window.SIPV=window.SIPV||[]).push({app:'noc',cuenta:S.me.mail,nombre:S.me.name,rol:$('#whoRole').textContent,el:$('#whoName'),listo:f=>{abreV=f;}});};
+const mr0=menuRol;menuRol=function(){mr0.apply(this,arguments);const d=$('#rolMenu');if(d&&abreV){const o=document.createElement('div');o.className='op';o.tabIndex=0;o.textContent='Control de versiones';o.onclick=()=>{d.remove();abreV();};d.append(o);}};}
 </script>
 </body>
 </html>
