@@ -1391,7 +1391,7 @@ const cfg = {
 ,"alertas":{"auto":false,"slaVencido":true,"slaPorVencer":true,"compromiso":true,"bloquearCorreo":false}};
 /* Versión visible en la interfaz. Sirve para saber de un vistazo si lo que está
    publicado en GitHub Pages es lo mismo que tienes en tu máquina. */
-const APP_VER = '2026-12-29 · r140 · fb99ba2';
+const APP_VER = '2026-12-29 · r140 · 13cd185';
 const AUTH_TTL   = 3*60*60*1000;      // 3 h de inactividad dentro de la misma sesión
 /* Autenticación estricta: la sesión vive en sessionStorage, así que al cerrar la pestaña
    desaparece y hay que volver a entrar. Además se pide reautenticación explícita.
@@ -14977,6 +14977,8 @@ AYUDA.push({c:'Tickets',n:'cliente',ir:'vSeguimiento',q:'¿Cómo encuentro un ti
  {c:'Tickets',n:'operador',ir:'vSeguimiento',q:'¿Cómo reanudo un ticket en espera?',a:'Ábrelo, escribe qué avanzó y elige <b>Reanudar</b>. La espera se cierra, el SLA vuelve a correr y queda en el historial.'},
  {c:'Tablero',n:'cliente',ir:'vEstado',q:'¿Puedo ver los tickets detrás de una gráfica?',a:'Sí. Haz clic en una barra, un punto o una rebanada del tablero y se abre la lista con esos tickets. Con <b>Tabla</b> los exportas a Excel o PDF.'});
 const nTar=pmoTarjeta;pmoTarjeta=t=>nTar(t).replace('color:#fcd34d','color:var(--c1)');
+/* Por día y por mes, en orden de calendario (antes salían de mayor a menor) y con lo más reciente */
+const nAgr=agrupar;agrupar=function(data,fn){const m={};data.forEach(t=>{const k=fn(t);(Array.isArray(k)?k:[k]).forEach(x=>{x=String(x||'(n/d)');m[x]=(m[x]||0)+1;});});const K=Object.keys(m).filter(k=>/^\d{4}-\d\d(-\d\d)?$/.test(k));return K.length&&K.length>=Object.keys(m).length-1?K.sort().slice(-31).map(k=>({k:k,n:m[k]})):nAgr(data,fn);};
 </script>
 </body>
 </html>
